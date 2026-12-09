@@ -152,8 +152,8 @@ The following features are potential extensions and are not part of the current 
 ### 1. Clone the repository
 
 ```bash
-git clone <repository-url>
-cd <repository-folder>
+git clone https://github.com/amanAtGit09/factwise-team-project-planner.git
+cd factwise-team-project-planner
 ```
 
 ### 2. Create and activate a virtual environment
