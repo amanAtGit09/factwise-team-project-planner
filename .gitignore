@@ -25,6 +25,7 @@ media/
 # Generated exports
 out/*
 !out/.gitkeep
+!out/sample_board_report.txt
 
 # IDE
 .vscode/
