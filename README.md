@@ -96,6 +96,53 @@ erDiagram
 ├── requirements.txt
 └── README.md
 ```
+## Application Architecture
+
+The application follows a layered architecture, separating service-level business logic from database operations and report generation.
+
+```mermaid
+flowchart TB
+    A["Application Consumers<br/>Tests / Utility Scripts"]
+
+    subgraph DJ["Django Application"]
+        direction TB
+
+        subgraph SL["Service Layer"]
+            direction LR
+            U["UserService"]
+            T["TeamService"]
+            B["BoardService"]
+        end
+
+        subgraph ML["Data Layer"]
+            M["Django ORM"]
+            MODELS["Models<br/>User · Team · TeamMembership<br/>ProjectBoard · Task"]
+        end
+
+        U <-->|"Read / Write"| M
+        T <-->|"Read / Write"| M
+        B <-->|"Read / Write"| M
+        M --> MODELS
+    end
+
+    DB[("SQLite Database")]
+    EXPORT["Board Export Generation"]
+    FILE["out/<br/>Text Reports"]
+
+    A --> U
+    A --> T
+    A --> B
+
+    MODELS <-->|"Read / Write"| DB
+    B --> EXPORT
+    EXPORT --> FILE
+```
+
+- **Application Consumers:** Invoke service methods using JSON inputs.
+- **Service Layer:** Handles user, team, membership, project board, and task operations.
+- **Data Layer:** Uses Django ORM and application models to retrieve and persist data.
+- **SQLite:** Provides local database persistence.
+- **Board Export:** Generates formatted text reports and stores them in the `out/` directory.
 
 ## Design Decisions
 
